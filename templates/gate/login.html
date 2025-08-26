@@ -1,0 +1,17 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Login Portaria</title>
+  </head>
+  <body>
+    <h1>Login</h1>
+    {% if error %}<p style="color:red">{{ error }}</p>{% endif %}
+    <form method="post">
+      {% csrf_token %}
+      <label>Usuário: <input name="username"></label><br>
+      <label>Senha: <input name="password" type="password"></label><br>
+      <button type="submit">Entrar</button>
+    </form>
+  </body>
+</html>

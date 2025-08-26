@@ -1,0 +1,25 @@
+# Dependências principais
+Django>=4.2
+djangorestframework
+Pillow
+numpy
+
+# Observação: reconhecimento facial em Python normalmente usa dlib (via
+# pacote `face-recognition`) que exige compilação do dlib. Em Windows isso
+# pode ser difícil. Duas opções:
+# 1) Usar face-recognition (requer dlib). Tente instalar dlib por binários
+#    pré-compilados ou use um ambiente WSL/Container Linux.
+#    pip install face-recognition
+# 2) Alternativa mais simples: usar OpenCV para detecção e um serviço
+#    externo para embeddings (ou um container Linux com face-recognition).
+
+# Se pretende usar a implementação inicial deste projeto, instale:
+# pip install -r requirements.txt
+
+# Exemplo mínimo que deve funcionar na maioria das máquinas (sem dlib):
+opencv-python
+
+# Se for possível usar face-recognition (Linux / container / binários):
+# face-recognition
+setuptools>=65.5.0
+requests

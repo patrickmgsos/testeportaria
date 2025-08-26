@@ -1,0 +1,54 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Onboarding Facial</title>
+  </head>
+  <body>
+    <h1>Registrar minha face</h1>
+    {% if error %}<p style="color:red">{{ error }}</p>{% endif %}
+    <form id="onboard-form" method="post">
+      {% csrf_token %}
+      <input type="hidden" name="image" id="image-field">
+      <div id="messages"></div>
+    </form>
+    <video id="video" autoplay width="320" height="240"></video>
+    <button id="snap">Tirar foto e salvar</button>
+    <script>
+      const video = document.getElementById('video');
+      const messages = document.getElementById('messages');
+      navigator.mediaDevices.getUserMedia({ video: true }).then(stream => video.srcObject = stream).catch(()=>{ messages.innerText = 'Não foi possível acessar a câmera'; });
+
+      function getCsrfToken(){
+        // prefer token from hidden input
+        const el = document.querySelector('[name=csrfmiddlewaretoken]');
+        if(el) return el.value;
+        // fallback to cookie
+        const match = document.cookie.match(new RegExp('(^| )csrftoken=([^;]+)'));
+        return match ? match[2] : '';
+      }
+
+      document.getElementById('snap').addEventListener('click', async ()=>{
+        messages.innerText = 'Capturando...';
+        const canvas = document.createElement('canvas');
+        canvas.width = video.videoWidth || 320;
+        canvas.height = video.videoHeight || 240;
+        canvas.getContext('2d').drawImage(video,0,0);
+        const data = canvas.toDataURL('image/jpeg');
+        const form = new FormData();
+        form.append('image', data);
+        try{
+          const res = await fetch('', {method:'POST', body: form, headers: {'X-CSRFToken': getCsrfToken()}});
+          const j = await res.json();
+          if(j.status === 'ok'){
+            messages.innerText = 'Face registrada com sucesso';
+          } else {
+            messages.innerText = 'Erro: ' + JSON.stringify(j);
+          }
+        } catch(err){
+          messages.innerText = 'Erro na requisição: ' + err;
+        }
+      });
+    </script>
+  </body>
+</html>
